@@ -1,0 +1,20 @@
+Alembic Database Migrations
+=============================
+Manages database schema evolution for PostgreSQL + TimescaleDB.
+
+Setup:
+  alembic init migrations
+  # Update alembic.ini: sqlalchemy.url = postgresql+asyncpg://...
+
+Create migration:
+  alembic revision --autogenerate -m "add fraud_events table"
+
+Apply migrations:
+  alembic upgrade head
+
+Rollback:
+  alembic downgrade -1
+
+After first migration, enable TimescaleDB hypertable:
+  Run: SELECT create_hypertable('fraud_events', 'created_at', if_not_exists => TRUE);
+  This partitions fraud_events by time for faster RBI audit queries.

@@ -1,0 +1,46 @@
+# Python
+__pycache__/
+*.py[cod]
+*.so
+.venv/
+venv/
+env/
+.env
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# ML model artifacts (large files — store in S3)
+backend/ml_training/artifacts/*.pkl
+backend/ml_training/artifacts/*.pt
+backend/ml_training/artifacts/indicbert_phishing/
+
+# Environment
+.env
+*.env.local
+
+# Node
+node_modules/
+frontend/.next/
+frontend/dist/
+mobile/.expo/
+
+# IDE
+.vscode/settings.json
+.idea/
+*.swp
+
+# Docker
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Terraform
+infrastructure/terraform/.terraform/
+infrastructure/terraform/*.tfstate
+infrastructure/terraform/*.tfstate.backup
